@@ -8,7 +8,7 @@ to triage to a written report.
 
 | Repo | What it is | CI |
 | --- | --- | --- |
-| [SOCAtelier](https://github.com/boluwajioadepojuw/SOCAtelier) | Home SOC lab: Elastic + Suricata + Sysmon, Lynx console (FastAPI + React), 96 detection rules, 14 investigation reports | [![CI](https://github.com/boluwajioadepojuw/SOCAtelier/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/SOCAtelier/actions/workflows/ci.yml) |
+| [SOCAtelier](https://github.com/boluwajioadepojuw/SOCAtelier) | Home SOC lab: Elastic + Suricata + Sysmon, Lynx console (FastAPI + React), 97 detection rules, 14 investigation reports | [![CI](https://github.com/boluwajioadepojuw/SOCAtelier/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/SOCAtelier/actions/workflows/ci.yml) |
 | [SigScope](https://github.com/boluwajioadepojuw/SigScope) | Sigma-to-ATT&CK coverage gate that fails CI when coverage drops; Navigator layer export | [![CI](https://github.com/boluwajioadepojuw/SigScope/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/SigScope/actions/workflows/ci.yml) |
 | [SplunkHarbor](https://github.com/boluwajioadepojuw/SplunkHarbor) | Splunk lab: ingestion, index routing, five SPL detections as saved searches with webhook alerting | [![CI](https://github.com/boluwajioadepojuw/SplunkHarbor/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/SplunkHarbor/actions/workflows/ci.yml) |
 | [IocVerdict](https://github.com/boluwajioadepojuw/IocVerdict) | IOC enrichment console: seven free sources, 0-100 scoring, MITRE mapping | [![CI](https://github.com/boluwajioadepojuw/IocVerdict/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/IocVerdict/actions/workflows/ci.yml) |
@@ -50,3 +50,23 @@ repo:
   work fully offline, no AI service required.
 - Detection as code: CI gates rule coverage, lint and build the console,
   and validates the Splunk configs before anything merges.
+
+## Roadmap to 10/10
+
+What is proven today: 100% of the Atomic Red Team stress-run techniques
+have detection rules, CI gates both rule coverage and Sigma coverage,
+every tool runs, and every screenshot on the portfolio comes from a live
+run. The remaining evidence needs the physical lab:
+
+- Re-run T1049, T1003.001 and T1112 atomics through the live pipeline and
+  record behavior detections (three techniques produced no behaviors in
+  the 10/06/2026 run)
+- Run deploy-forwarder.ps1 against a real Windows endpoint and show the
+  events landing in Splunk
+- Run a real ARP spoofing attack (ettercap) against the lab segment and
+  capture ArpSieve alerting live
+- Deploy a week of DomainSieve rules on the gateway and show a real block
+- Add the free threat-intel API keys to IocVerdict (AbuseIPDB, OTX,
+  MalwareBazaar) and publish SigScope to PyPI
+
+Each item has a dated note in its repo explaining the current state.
