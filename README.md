@@ -9,7 +9,7 @@ to triage to a written report.
 | Repo | What it is | CI |
 | --- | --- | --- |
 | [SOCAtelier](https://github.com/boluwajioadepojuw/SOCAtelier) | Home SOC lab: Elastic + Suricata + Sysmon, Lynx console (FastAPI + React), 97 detection rules, 14 investigation reports | [![CI](https://github.com/boluwajioadepojuw/SOCAtelier/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/SOCAtelier/actions/workflows/ci.yml) |
-| [SigScope](https://github.com/boluwajioadepojuw/SigScope) | Sigma-to-ATT&CK coverage gate that fails CI when coverage drops; Navigator layer export | [![CI](https://github.com/boluwajioadepojuw/SigScope/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/SigScope/actions/workflows/ci.yml) |
+| [SigScope](https://github.com/boluwajioadepojuw/SigScope) | Sigma-to-ATT&CK coverage gate: 45/60 techniques, gap backlog, starter SPL/KQL queries, fixture validation and a baseline regression gate in CI | [![CI](https://github.com/boluwajioadepojuw/SigScope/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/SigScope/actions/workflows/ci.yml) |
 | [SplunkHarbor](https://github.com/boluwajioadepojuw/SplunkHarbor) | Splunk lab: ingestion, index routing, five SPL detections as saved searches with webhook alerting | [![CI](https://github.com/boluwajioadepojuw/SplunkHarbor/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/SplunkHarbor/actions/workflows/ci.yml) |
 | [IocVerdict](https://github.com/boluwajioadepojuw/IocVerdict) | IOC enrichment console: seven free sources, 0-100 scoring, MITRE mapping | [![CI](https://github.com/boluwajioadepojuw/IocVerdict/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/IocVerdict/actions/workflows/ci.yml) |
 | [DomainSieve](https://github.com/boluwajioadepojuw/DomainSieve) | NRD feed to Suricata rules: brand impersonation domains become gateway blocks | [![CI](https://github.com/boluwajioadepojuw/DomainSieve/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/DomainSieve/actions/workflows/ci.yml) |
@@ -19,7 +19,7 @@ to triage to a written report.
 
 ```mermaid
 flowchart LR
-    A[SigScope<br/>Sigma coverage gate] -->|portable detections| B[SOCAtelier<br/>SOC lab + Lynx console]
+    A[SigScope<br/>Sigma coverage gate] -->|Sigma rules + coverage gate| B[SOCAtelier<br/>SOC lab + Lynx console]
     C[SplunkHarbor<br/>Splunk ingestion] -->|Windows telemetry| B
     B --> D[14 investigation reports]
     E[IocVerdict<br/>IOC enrichment] -->|verdict per indicator| D
@@ -54,7 +54,8 @@ repo:
 ## Roadmap to 10/10
 
 What is proven today: 100% of the Atomic Red Team stress-run techniques
-have detection rules, CI gates both rule coverage and Sigma coverage,
+have detection rules, SOCAtelier CI gates both rule coverage and Sigma coverage
+(SigScope runs on sigma-rules/ and publishes the coverage artifact),
 every tool runs, and every screenshot on the portfolio comes from a live
 run. The remaining evidence needs the physical lab:
 
