@@ -40,10 +40,9 @@ rules manually; IocVerdict and ArpSieve are separate tools.
 
 ## Verified against live data
 
-Not just built - run. Every project has a dated live-run writeup in its
-repo:
+Not just built - run. Dated run evidence in the repos:
 
-- [Splunk replay](https://github.com/boluwajioadepojuw/SOCAtelier/blob/main/datasets/splunk-replay/README.md) - real Mordor Windows captures through the live Splunk lab; all six scheduled detections fired (01/10/2026)
+- [Splunk replay](https://github.com/boluwajioadepojuw/SOCAtelier/blob/main/datasets/splunk-replay/README.md) - real Mordor Windows captures through the live Splunk lab; all six scheduled detections fired (28/11/2026)
 - [IocVerdict live run](https://github.com/boluwajioadepojuw/IocVerdict/blob/main/docs/live-run-2026-10-01.md) - real Emotet/QakBot C2 IP and a live URLhaus malicious URL scored and MITRE-mapped
 - [DomainSieve live run](https://github.com/boluwajioadepojuw/DomainSieve/blob/main/docs/live-run-2026-10-01.md) - today's NRD feed: 1,157 domains, 2 real typosquats caught, 6 Suricata rules
 
@@ -56,15 +55,15 @@ repo:
   are behaviour-only/partial.
 - Core triage and deterministic summaries work offline; the optional
   briefing/copilot endpoints use a local Ollama model and are advisory only.
-- Detection as code: CI gates rule coverage, lint and build the console,
-  and validates the Splunk configs before anything merges.
+- Detection as code: every repo runs CI - rule coverage and lint, the console
+  build, and Splunk config validation.
 
 ## Roadmap to 10/10
 
 What is proven today: 12/12 executed Atomic Red Team techniques are covered by
 rules, and 9/12 produced live detections; SOCAtelier CI gates both rule coverage and Sigma coverage
 (SigScope runs on sigma-rules/ and publishes the coverage artifact),
-every tool runs, and every screenshot on the portfolio comes from a live
+every tool runs, and every screenshot on the portfolio comes from a real tool
 run. The remaining evidence needs the physical lab:
 
 - Re-run T1049, T1003.001 and T1112 atomics through the live pipeline and
