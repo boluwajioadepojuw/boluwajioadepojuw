@@ -1,8 +1,9 @@
 # Boluwaji Oluwaseyi Adepoju
 
-Cybersecurity student building a home SOC end to end. The six repositories
-below are one system: the same telemetry flows from ingestion to detection
-to triage to a written report.
+Cybersecurity student building a home SOC end to end. Six repositories around
+one lab scenario: the same telemetry, the same cases and the same
+written-report discipline. The links that are automated today are marked as
+such; the rest are companion tools on the same lab, run manually.
 
 ## The stack
 
@@ -19,12 +20,19 @@ to triage to a written report.
 
 ```mermaid
 flowchart LR
-    A[SigScope<br/>Sigma coverage gate] -->|Sigma rules + coverage gate| B[SOCAtelier<br/>SOC lab + Lynx console]
-    C[SplunkHarbor<br/>Splunk ingestion] -->|Windows telemetry| B
+    A[SigScope<br/>Sigma coverage gate] -->|Sigma rules + CI gate| B[SOCAtelier<br/>SOC lab + Lynx console]
+    C[SplunkHarbor<br/>Splunk ingestion] -->|dataset replay| B
     B --> D[14 investigation reports]
-    E[IocVerdict<br/>IOC enrichment] -->|verdict per indicator| D
-    F[DomainSieve<br/>NRD to Suricata rules] -->|gateway blocks| B
-    G[ArpSieve<br/>ARP poisoning detection] -->|network layer| B
+    E[IocVerdict<br/>IOC enrichment] -.->|same lab scenario| D
+    F[DomainSieve<br/>NRD to Suricata rules] -.->|same lab scenario| B
+    G[ArpSieve<br/>ARP poisoning detection] -.->|same lab scenario| B
+```
+Solid arrows are implemented: SOCAtelier's CI runs SigScope on its `sigma-rules/`
+and publishes the coverage artifacts, and SOCAtelier's Splunk replay dataset is
+mirrored into SplunkHarbor. Dotted arrows are companion tools built around the
+same lab scenario (run manually, not wired into the pipeline).
+
+```mermaid
 ```
 
 Detect (SigScope rules, SOCAtelier profiles) -> ingest (SplunkHarbor,
