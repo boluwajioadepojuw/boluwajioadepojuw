@@ -49,9 +49,11 @@ repo:
 
 ## Working principles
 
-- Every lab run is a controlled simulation; the Linux cases are live on
-  the lab machine, the Windows cases are archived replays - each report
-  says which.
+- Every lab run is a controlled simulation. The Linux cases and the October
+  win-soc-01 cases are live-lab captures; the six June Windows cases came from
+  a live Atomic Red Team run but their shipped evidence is archived replay.
+  CASE-011 and CASE-013 have raw process/NDR documents; CASE-010 and CASE-012
+  are behaviour-only/partial.
 - Core triage and deterministic summaries work offline; the optional
   briefing/copilot endpoints use a local Ollama model and are advisory only.
 - Detection as code: CI gates rule coverage, lint and build the console,
