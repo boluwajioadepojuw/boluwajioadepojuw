@@ -32,9 +32,6 @@ and publishes the coverage artifacts, and SOCAtelier's Splunk replay dataset is
 mirrored into SplunkHarbor. Dotted arrows are companion tools built around the
 same lab scenario (run manually, not wired into the pipeline).
 
-```mermaid
-```
-
 Detect (SigScope rules, SOCAtelier profiles) -> ingest (SplunkHarbor,
 Suricata, Sysmon) -> triage (Lynx console) -> enrich (IocVerdict,
 DomainSieve, ArpSieve) -> respond (actions, osTicket) -> write up
