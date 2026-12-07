@@ -79,3 +79,6 @@ run. The remaining evidence needs the physical lab:
   MalwareBazaar) and publish SigScope to PyPI
 
 Each item has a dated note in its repo explaining the current state.
+
+Some code and copy in these repositories were produced with AI assistance and
+then reviewed, tested and corrected.
