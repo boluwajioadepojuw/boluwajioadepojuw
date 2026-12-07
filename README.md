@@ -23,22 +23,20 @@ around one lab. The connection levels are explicit:
 
 ```mermaid
 flowchart LR
-    A[SigScope<br/>Sigma coverage gate] -->|Sigma rules + CI gate| B[SOCAtelier<br/>SOC lab + Lynx console]
-    C[SplunkHarbor<br/>Splunk ingestion] -->|dataset replay| B
+    A[SigScope<br/>Sigma coverage gate] -->|CI gate| B[SOCAtelier<br/>SOC lab + Lynx console]
+    B -->|Splunk replay dataset| C[SplunkHarbor<br/>second SIEM]
     B --> D[14 investigation reports]
-    E[IocVerdict<br/>IOC enrichment] -.->|same lab scenario| D
-    F[DomainSieve<br/>NRD to Suricata rules] -.->|same lab scenario| B
-    G[ArpSieve<br/>ARP poisoning detection] -.->|same lab scenario| B
+    E[IocVerdict<br/>standalone enrichment]
+    F[DomainSieve<br/>NRD to Suricata rules] -.->|staged rules, manual| B
+    G[ArpSieve<br/>standalone ARP detection]
 ```
-Solid arrows are implemented: SOCAtelier's CI runs SigScope on its `sigma-rules/`
-and publishes the coverage artifacts, and SOCAtelier's Splunk replay dataset is
-mirrored into SplunkHarbor. Dotted arrows are companion tools built around the
-same lab scenario (run manually, not wired into the pipeline).
+Solid arrows are real automated links. The dotted arrow is a manual staging
+step. IocVerdict and ArpSieve are standalone and are not in the case flow.
 
 Detect (SigScope rules, SOCAtelier profiles) -> ingest (SplunkHarbor,
-Suricata, Sysmon) -> triage (Lynx console) -> enrich (IocVerdict,
-DomainSieve, ArpSieve) -> respond (actions, osTicket) -> write up
-(investigation reports).
+Suricata, Sysmon) -> triage (Lynx console) -> respond (actions, osTicket) ->
+write up (investigation reports). DomainSieve can stage additional Suricata
+rules manually; IocVerdict and ArpSieve are separate tools.
 
 ## Verified against live data
 
